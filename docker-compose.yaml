@@ -1,0 +1,27 @@
+version: "3"
+
+services:
+  mongodb:
+    image: mongo:8
+    volumes:
+      - mongodb_data:/data/db
+    ports:
+      - "127.0.0.1:27017:27017"
+    restart: unless-stopped
+
+  api-server:
+    build:
+      dockerfile: Dockerfile
+      context: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      MONGODB_HOST: host.docker.internal
+      MONGODB_PORT: 27017
+      MONGODB_DATABASE: di_db
+    env_file:
+      - .env
+    restart: unless-stopped
+
+volumes:
+  mongodb_data:

@@ -16,6 +16,7 @@ import src.fbr as fbr
 import pytz
 
 from src.submission_queue import process_submission_job
+import src.account_lock as account_lock
 
 router = APIRouter(prefix="/api")
 
@@ -356,7 +357,7 @@ def update_sandbox_token(user: Annotated[models.User, Depends(middlewares.auth_a
 @router.put(ACL["client_update_production_token"]["endpoint"], summary=ACL["client_update_production_token"]["summary"], tags=ACL["client_update_production_token"]["acl"])
 def update_production_token(user: Annotated[models.User, Depends(middlewares.auth_admin_user_via_token)], client_id: str, request: request_models.ProductionTokenUpdateRequest):
     modified = mongo_storage.update_doc(CLIENTS_CN, client_id, content={
-                                        "productionToken": request.productionToken})
+                                        "productionToken": request.productionToken, "verified": True})
     if not modified:
         raise HTTPException(
             status_code=404, detail="Client not found or no change applied")
@@ -718,6 +719,7 @@ async def validate_invoice(request: request_models.SaveInvoiceRequest, client_id
 
 @router.post(ACL["submit_invoice"]["endpoint"], summary=ACL["submit_invoice"]["summary"], tags=ACL["submit_invoice"]["acl"])
 async def submit_invoice(request: request_models.SaveInvoiceRequest, client_id: str = Query(..., description="Client id for this invoice"), invoice_id: str = Query(..., description="Invoice id for the invoice"), user: models.User = Depends(middlewares.auth_admin_user_via_token)):
+    account_lock.enforce_submission_allowed(user)
     client = get_client_details(client_id=client_id)
 
     if not client.productionToken:
@@ -907,6 +909,7 @@ def invoice_soft_delete(user: Annotated[models.User, Depends(middlewares.auth_ad
 
 @router.post(ACL["queue_invoices"]["endpoint"], response_model=models.JobCreationResponse, summary=ACL["queue_invoices"]["summary"])
 async def queue_invoices(request: models.QueueInvoicesRequest, background_tasks: BackgroundTasks, user: models.User = Depends(middlewares.auth_admin_user_via_token)):
+    account_lock.enforce_submission_allowed(user)
     client_id = None
     validated_invoice_ids = []
 

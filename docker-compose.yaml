@@ -16,7 +16,7 @@ services:
     ports:
       - "127.0.0.1:8000:8000"
     environment:
-      MONGODB_HOST: host.docker.internal
+      MONGODB_HOST: mongodb
       MONGODB_PORT: 27017
       MONGODB_DATABASE: di_db
     env_file:

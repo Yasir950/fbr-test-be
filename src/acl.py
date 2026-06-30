@@ -324,7 +324,74 @@ ACL = {
         "endpoint": "/admin/client/hs-codes",
         "summary": "Get a unique, sorted list of all HS Codes ever used by a specific client.",
         "acl": ["super", "invoice_generator", "reviewer", "submitter"]
-    }
+    },
+    # -------------- SUBSCRIPTIONS / PACKAGES ----------
+    "list_packages": {
+        "endpoint": "/packages",
+        "summary": "List available subscription packages",
+        "acl": ["super", "invoice_generator", "reviewer", "submitter"]
+    },
+    "get_package": {
+        "endpoint": "/packages/{package_id}",
+        "summary": "Get a single subscription package by id",
+        "acl": ["super", "invoice_generator", "reviewer", "submitter"]
+    },
+    "create_package": {
+        "endpoint": "/admin/packages/new",
+        "summary": "Create a new subscription package",
+        "acl": ["super"]
+    },
+    "update_package": {
+        "endpoint": "/admin/packages/update",
+        "summary": "Update a subscription package",
+        "acl": ["super"]
+    },
+    "upgrade_subscription": {
+        "endpoint": "/admin/subscriptions/upgrade",
+        "summary": "Upgrade a client's subscription (admin only)",
+        "acl": ["super"]
+    },
+    # -------------- ONBOARDING / ACCOUNT STATUS ----------
+    "my_account_status": {
+        "endpoint": "/my-account-status",
+        "summary": "Get the current user's onboarding / subscription status",
+        "acl": ["super", "invoice_generator", "reviewer", "submitter"]
+    },
+    "select_package": {
+        "endpoint": "/select-package",
+        "summary": "Self-service: select a package and generate a 1-Bill voucher",
+        "acl": ["super", "submitter"]
+    },
+    "upgrade_package": {
+        "endpoint": "/upgrade-package",
+        "summary": "Self-service: top up quota on the active subscription",
+        "acl": ["super", "submitter"]
+    },
+    "self_select_package": {                       # was "select_package"
+        "endpoint": "/select-package",
+        "summary": "Self-service: select a package and generate a 1-Bill voucher",
+        "acl": ["super", "submitter"]
+    },
+    "delete_package": {
+        "endpoint": "/admin/packages/delete",
+        "summary": "Deactivate a subscription package",
+        "acl": ["super"]
+    },
+    "get_client_subscription": {
+        "endpoint": "/admin/client-subscription",
+        "summary": "Get the active/latest subscription for a client",
+        "acl": ["super", "invoice_generator", "reviewer", "submitter"]
+    },
+    "list_client_subscriptions": {
+        "endpoint": "/admin/client-subscriptions",
+        "summary": "List all subscriptions for a client",
+        "acl": ["super", "invoice_generator", "reviewer", "submitter"]
+    },
+    "generate_clink_payment": {
+        "endpoint": "/admin/payments/generate",
+        "summary": "Admin: generate a 1-Bill payment voucher for a client",
+        "acl": ["super"]
+    },
 
 }
 
